@@ -5,27 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>0xAF-Re — Verifiable Reverse-Engineering Agent &amp; 3D Forensic Workbench</title>
 <meta name="description" content="Models guess fast. Reverse engineering only trusts proof. 0xAF-Re is a verifiable reverse-engineering agent and 3D forensic workbench: 5 defenses, 7-state Investigation State archive, 3D GLSL Command Deck, 10 WCAG AA+ themes, and 34 built-in Go tools.">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0d10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('pref-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('pref-lang', 'en');
+  } catch (_) {}
+})();
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="reading-progress"></div>
 
-<header class="topbar">
-  <div class="wrap topbar__inner">
-    <a class="brand" href="#top"><b>0xAF</b> RE</a>
-    <nav aria-label="Primary navigation">
-      <a href="#trust">Trust Architecture</a>
-      <a href="#theater">3D Theater</a>
-      <a href="#workbench">Workbench</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#arsenal">Arsenal</a>
-      <a href="#compare">Compare</a>
-      <a href="#install">Install</a>
-      <a href="#ecosystem">Ecosystem</a>
-      <a class="nav-cta" href="./gui-demo/" target="_blank" rel="noreferrer">Live Demo &rarr;</a>
-      <a class="nav-lang" href="index.zh-CN.html">中文</a>
-      <a href="https://github.com/overkazaf/re-agent" target="_blank" rel="noreferrer">GitHub</a>
-    </nav>
+<header class="p5-header">
+  <nav class="p5-nav" aria-label="Primary navigation">
+    <a class="p5-logo" href="#top">0xAF-Re</a>
+    <ul class="p5-menu">
+      <li><a href="#trust">trust</a></li>
+      <li><a href="#theater">theater</a></li>
+      <li><a href="#workflow">workflow</a></li>
+      <li><a href="#arsenal">arsenal</a></li>
+      <li><a href="#compare">compare</a></li>
+      <li><a href="#install">install</a></li>
+      <li><a href="https://overkazaf.github.io/blogs/" target="_blank" rel="noreferrer">blog</a></li>
+    </ul>
+    <div class="p5-controls">
+      <a class="p5-ctrl-btn" href="./gui-demo/" target="_blank" rel="noreferrer">[3d-demo ↗]</a>
+      <button class="p5-ctrl-btn" type="button" data-action="toggle-theme" aria-label="Toggle CRT / Paper terminal theme">[paper]</button>
+      <a class="p5-ctrl-btn" href="index.zh-CN.html" data-lang-link="zh">[中文]</a>
+      <a class="p5-ctrl-btn" href="https://github.com/overkazaf/re-agent" target="_blank" rel="noreferrer">[gh ↗]</a>
+    </div>
+  </nav>
+  <div class="p5-subbar">
+    <div class="p5-subbar-inner">
+      <span>suite //</span>
+      <a href="https://overkazaf.github.io/blogs/">~/blogs</a>
+      <a href="https://overkazaf.github.io/re-agent/" class="current">~/0xAF-Re</a>
+      <a href="https://overkazaf.github.io/cap/">~/cap</a>
+      <a href="https://overkazaf.github.io/rift/">~/rift</a>
+      <a href="https://overkazaf.github.io/VulnHunter4Ghidra/">~/VulnHunter4Ghidra</a>
+      <a href="https://overkazaf.github.io/D810G/">~/D810G</a>
+    </div>
   </div>
 </header>
 
@@ -35,34 +61,39 @@
 <!-- HERO                                                                   -->
 <!-- ====================================================================== -->
 <div class="wrap hero">
-  <div class="hero__badge">
-    <span class="hero__pulse" aria-hidden="true"></span>
-    <span>v0.1.21 · re-agent trust standard · go 1.26+ · wails desktop &amp; cli</span>
-  </div>
-
-  <h1>Models guess fast.<br>Reverse engineering only trusts <span>proof</span>.</h1>
-  <p class="hero__tagline">A verifiable reverse-engineering agent &amp; 3D forensic workbench.</p>
-
-  <p class="hero__lede">
-    0xAF-Re pairs a <strong>governed multi-model agent loop</strong> with a <strong>3D GLSL Forensic Command Deck</strong>
-    and <strong>34 built-in pure-Go reverse-engineering tools</strong>. Every claim is pinned to an append-only
-    evidence ledger, every dynamic action runs inside a task-scoped capability sandbox, every reconstruction must
-    pass multi-case execution verification, and every writeup must survive an isolated adversarial audit before delivery.
-    One static binary. Zero JS runtime for the CLI.
-  </p>
-
-  <div class="hero__actions">
-    <a class="btn btn--primary" href="./gui-demo/" target="_blank" rel="noreferrer">Launch Live 3D Workbench &rarr;</a>
-    <a class="btn btn--secondary" href="#install">Install CLI &amp; Desktop</a>
-    <a class="btn btn--ghost" href="https://github.com/overkazaf/re-agent" target="_blank" rel="noreferrer">GitHub Repository</a>
-    <a class="btn btn--ghost" href="./diagrams/0xaf-re-agent-architecture.html" target="_blank" rel="noreferrer">Interactive Architecture Map</a>
-  </div>
-
-  <div class="cmd">
-    <span class="cmd__prompt" aria-hidden="true">$</span>
-    <code id="install-cmd">go install github.com/overkazaf/re-agent/cmd/0xaf@v0.1.20</code>
-    <span class="caret" aria-hidden="true"></span>
-    <button class="copy" type="button" data-copy="#install-cmd">copy</button>
+  <div class="p5-terminal">
+    <div class="p5-term-bar">
+      <span class="p5-dot" aria-hidden="true"></span>
+      <span class="p5-dot" aria-hidden="true"></span>
+      <span class="p5-dot" aria-hidden="true"></span>
+      <span class="p5-term-title">+5@research: ~/re-agent — 0xaf v0.1.21 · go 1.26+ single-binary</span>
+      <span class="p5-term-status">[PROOF-GATED · MIT]</span>
+    </div>
+    <div class="p5-term-body">
+      <div class="p5-line"><span class="p5-prompt">+5@research</span>:<span class="p5-path">~/re-agent</span>$ <span class="p5-cmd">0xaf --workspace ./ctf --verify-standard</span></div>
+      <div class="p5-line p5-out"><span class="p5-hl">[init]</span> 5 defenses armed · 7-state archive · 3D GLSL deck · 34 pure-Go RE tools · isolated /audit</div>
+      <h1>Models guess fast.<br>Reverse engineering only trusts <span class="p5-hl">proof</span>.</h1>
+      <p class="hero__tagline">A verifiable reverse-engineering agent &amp; 3D forensic workbench.</p>
+      <p class="hero__lede">
+        0xAF-Re pairs a <strong>governed multi-model agent loop</strong> with a <strong>3D GLSL Forensic Command Deck</strong>
+        and <strong>34 built-in pure-Go reverse-engineering tools</strong>. Every claim is pinned to an append-only
+        evidence ledger, every dynamic action runs inside a task-scoped capability sandbox, every reconstruction must
+        pass multi-case execution verification, and every writeup must survive an isolated adversarial audit before delivery.
+        One static binary. Zero JS runtime for the CLI.
+      </p>
+      <div class="cmd">
+        <span class="cmd__prompt" aria-hidden="true">$</span>
+        <code id="install-cmd">go install github.com/overkazaf/re-agent/cmd/0xaf@v0.1.20</code>
+        <span class="caret" aria-hidden="true"></span>
+        <button class="copy" type="button" data-copy="#install-cmd">copy</button>
+      </div>
+      <div class="p5-actions">
+        <a class="p5-btn p5-btn-primary" href="./gui-demo/" target="_blank" rel="noreferrer">[Launch Live 3D Workbench -&gt; ./gui-demo/]</a>
+        <a class="p5-btn" href="#install">[./install]</a>
+        <a class="p5-btn" href="./diagrams/0xaf-re-agent-architecture.html" target="_blank" rel="noreferrer">[./architecture-map ↗]</a>
+        <a class="p5-btn" href="https://github.com/overkazaf/re-agent" target="_blank" rel="noreferrer">[github -&gt; overkazaf/re-agent ↗]</a>
+      </div>
+    </div>
   </div>
 
   <div class="proof-bar" aria-label="Platform capabilities at a glance">
@@ -1405,36 +1436,39 @@ go install github.com/overkazaf/re-agent/cmd/0xaf@v0.1.20
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <p class="scope">
-      Scoped for authorized CTF, lab, and local reverse-engineering work: binary triage, static inspection,
-      local dynamic experiments, verified algorithm reconstruction, and auditable forensic notes.
-    </p>
-    <p>
-      <a href="https://github.com/overkazaf/re-agent" target="_blank" rel="noreferrer">github.com/overkazaf/re-agent</a>
-      <span class="muted">
-        &middot; <a href="./gui-demo/" target="_blank" rel="noreferrer">Live 3D Demo</a>
-        &middot; <a href="index.zh-CN.html">中文页面</a>
-        &middot; <a href="https://github.com/overkazaf/re-agent/blob/main/README.md" target="_blank" rel="noreferrer">README (EN)</a>
-        &middot; <a href="https://github.com/overkazaf/re-agent/blob/main/README_CN.md" target="_blank" rel="noreferrer">中文 README</a>
-        &middot; <a href="https://github.com/overkazaf/re-agent/blob/main/docs/WORKFLOW_STANDARD.md" target="_blank" rel="noreferrer">WORKFLOW_STANDARD.md</a>
-        &middot; <a href="./diagrams/0xaf-re-agent-architecture.html" target="_blank" rel="noreferrer">Architecture Map</a>
-        &middot; built in Go &mdash; one static binary, zero CLI JS runtime
-      </span>
-    </p>
-  </div>
+<footer class="p5-footer">
+  <p class="scope">
+    Scoped for authorized CTF, lab, and local reverse-engineering work: binary triage, static inspection,
+    local dynamic experiments, verified algorithm reconstruction, and auditable forensic notes.
+  </p>
+  <p>
+    ~/0xAF-Re v0.1.21 · crafted by <a href="https://github.com/overkazaf" target="_blank" rel="noreferrer">~/overkazaf</a> ·
+    <a href="https://overkazaf.github.io/blogs/">~/blogs</a> ·
+    <a href="https://overkazaf.github.io/cap/">~/cap</a> ·
+    <a href="https://overkazaf.github.io/rift/">~/rift</a>
+  </p>
+  <p>
+    <a href="https://github.com/overkazaf/re-agent" target="_blank" rel="noreferrer">github</a> ·
+    <a href="./gui-demo/" target="_blank" rel="noreferrer">live-3d-demo</a> ·
+    <a href="index.zh-CN.html">中文页面</a> ·
+    <a href="https://github.com/overkazaf/re-agent/blob/main/README.md" target="_blank" rel="noreferrer">README.md</a> ·
+    <a href="https://github.com/overkazaf/re-agent/blob/main/README_CN.md" target="_blank" rel="noreferrer">README_CN.md</a> ·
+    <a href="https://github.com/overkazaf/re-agent/blob/main/docs/WORKFLOW_STANDARD.md" target="_blank" rel="noreferrer">WORKFLOW_STANDARD.md</a> ·
+    <a href="./diagrams/0xaf-re-agent-architecture.html" target="_blank" rel="noreferrer">architecture-map</a>
+  </p>
 </footer>
 
+<button id="back-to-top" type="button" aria-label="Back to top">[^] top</button>
+
 <script>
-// Zero-dependency enhancements: clipboard copy & 10-theme swatch inspector.
+// Zero-dependency enhancements: +5 // terminal theme runtime, clipboard copy & 10-theme swatch inspector.
 document.querySelectorAll(".copy").forEach(function (button) {
   button.addEventListener("click", function () {
     var target = document.querySelector(button.dataset.copy);
     if (!target) return;
     navigator.clipboard.writeText(target.textContent.trim()).then(function () {
       var previous = button.textContent;
-      button.textContent = "copied";
+      button.textContent = "copied ✓";
       setTimeout(function () { button.textContent = previous; }, 1400);
     }, function () {
       button.textContent = "select it";
@@ -1466,6 +1500,81 @@ document.querySelectorAll(".copy").forEach(function (button) {
       descEl.textContent = desc;
       descEl.style.color = isLight ? "#374151" : "#94a3b8";
     });
+  });
+})();
+
+(function () {
+  function syncThemeLabel() {
+    var cur = document.documentElement.getAttribute("data-theme") || "dark";
+    document.querySelectorAll('[data-action="toggle-theme"]').forEach(function (btn) {
+      btn.textContent = cur === "dark" ? "[paper]" : "[crt]";
+      btn.title = cur === "dark" ? "Switch to Paper Terminal (Light)" : "Switch to CRT Phosphor (Dark)";
+    });
+  }
+  document.querySelectorAll('[data-action="toggle-theme"]').forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme") || "dark";
+      var next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("pref-theme", next); } catch (_) {}
+      syncThemeLabel();
+    });
+  });
+  syncThemeLabel();
+
+  document.querySelectorAll("[data-lang-link]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      try { localStorage.setItem("pref-lang", a.getAttribute("data-lang-link")); } catch (_) {}
+    });
+  });
+
+  var prog = document.getElementById("reading-progress");
+  var topBtn = document.getElementById("back-to-top");
+  if (topBtn) {
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  var navLinks = Array.from(document.querySelectorAll('.p5-menu a[href^="#"]'));
+  var secPairs = navLinks.map(function (a) {
+    var id = a.getAttribute("href").slice(1);
+    return { a: a, el: id ? document.getElementById(id) : null };
+  }).filter(function (x) { return x.el; });
+
+  window.addEventListener("scroll", function () {
+    if (prog) {
+      var total = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
+      prog.style.width = pct + "%";
+    }
+    if (topBtn) {
+      topBtn.classList.toggle("visible", window.scrollY > 360);
+    }
+    if (secPairs.length) {
+      var pos = window.scrollY + 130;
+      var cur = secPairs[0];
+      secPairs.forEach(function (p) {
+        if (p.el.offsetTop <= pos) cur = p;
+      });
+      secPairs.forEach(function (p) { p.a.classList.remove("active"); });
+      if (cur) cur.a.classList.add("active");
+    }
+  }, { passive: true });
+
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "t") {
+      var tb = document.querySelector('[data-action="toggle-theme"]');
+      if (tb) tb.click();
+    } else if (e.key === "l") {
+      var ll = document.querySelector("[data-lang-link]");
+      if (ll) {
+        try { localStorage.setItem("pref-lang", ll.getAttribute("data-lang-link")); } catch (_) {}
+        window.location.href = ll.getAttribute("href");
+      }
+    }
   });
 })();
 </script>
