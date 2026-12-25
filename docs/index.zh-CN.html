@@ -630,7 +630,9 @@
       <a href="#theater-3d">3D 剧场</a>
       <a href="#workbench">桌面工作台</a>
       <a href="#arsenal">工具矩阵</a>
+      <a href="#compare">横向对比</a>
       <a href="#install">安装部署</a>
+      <a href="#ecosystem">开源生态</a>
       <a class="zh-nav__cta" href="gui-demo/index.html" target="_blank" rel="noreferrer">在线体验 →</a>
       <a class="zh-nav__lang" href="index.html">English</a>
     </nav>
@@ -1505,6 +1507,76 @@ npm --prefix gui/frontend test</pre>
   </div>
 </section>
 
+<!-- ===================== BENCHMARK COMPARISON ===================== -->
+<section id="compare" class="section--highlight">
+  <div class="wrap">
+    <p class="label">客观横向对比</p>
+    <h2>为什么通用源码编程 Agent 在剥离符号二进制上容易失控——以及 0xAF-Re 如何以证据治理破局</h2>
+    <p>
+      <strong>Claude Code</strong>、<strong>SWE-agent</strong> 与 <strong>Aider</strong> 在拥有单元测试和可信 UTF-8 源码的仓库中表现卓越；而 0xAF-Re 专为不透明二进制、恶意符号提示词投毒、十万行反汇编洪流与多维取证验证打造。
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>0xAF-Re (re-agent)</th>
+            <th>Claude Code</th>
+            <th>SWE-agent</th>
+            <th>Aider</th>
+            <th>REA (MCP)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>核心专注领域</strong></td><td><strong>二进制逆向、APK/IPA、反混淆与 CTF</strong></td><td>源码仓库开发</td><td>GitHub Issue 修复</td><td>Git 结对编程</td><td>面向外部宿主的 RE 工具</td></tr>
+          <tr><td><strong>分发形态与冷启动</strong></td><td><strong>单一 ~9 MB 静态 Go 二进制 (~27 ms)</strong></td><td>Node/Bun CLI</td><td>Python + Docker</td><td>Python CLI</td><td>仅 MCP 服务端</td></tr>
+          <tr><td><strong>多角色模型路由</strong></td><td><strong>Planner + Executor + Researcher + Auditor</strong></td><td>单模型 (+ 子代理)</td><td>单模型</td><td>Architect + Editor</td><td>依赖客户端</td></tr>
+          <tr><td><strong>纯 Go 本地逆向工具</strong></td><td><strong>24 本地逆向 + 10 治理工具 (34) + 30 技能</strong></td><td>通用文件/Shell</td><td>通用文件/Shell</td><td>Git / Lint / 改代码</td><td>包装 IDA/Ghidra/LLDB</td></tr>
+          <tr><td><strong>证据账本与防投毒</strong></td><td><strong>只追加 <code>ev_NNN</code> + <code>UNTRUSTED DATA</code></strong></td><td>对话上下文</td><td>轨迹日志</td><td>聊天历史</td><td>证据账本 + 完整性策略</td></tr>
+          <tr><td><strong>显式假设与级联回滚</strong></td><td><strong>宿主强制 <code>H-NNN</code> 置信度折半与回滚</strong></td><td>散落于对话文本</td><td>散落于对话文本</td><td>散落于对话文本</td><td>客户端上下文</td></tr>
+          <tr><td><strong>多维产物重放校验</strong></td><td><strong><code>verify_artifact</code> (<code>candidate &rarr; verified</code>)</strong></td><td>临时跑命令</td><td>仓库现有单测</td><td>Lint / 测试命令</td><td>外部校验</td></tr>
+          <tr><td><strong>零历史对抗性审计</strong></td><td><strong>无工具、无历史 5 项清单 <code>/audit</code> 门禁</strong></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td><strong>抗反汇编上下文爆炸</strong></td><td><strong>外部化账本 + <code>snapcompact</code> PNG 帧</strong></td><td>文本自动压缩</td><td>滑动窗口截断</td><td>Repo Map + 裁剪</td><td>依赖客户端</td></tr>
+          <tr><td><strong>回合实时可观测性</strong></td><td><strong>90ms 五面板 TUI HUD + 3D GLSL 剧场</strong></td><td>流式命令行</td><td>离线轨迹回放</td><td>流式命令行</td><td>无界面</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RELATED ECOSYSTEM ===================== -->
+<section id="ecosystem">
+  <div class="wrap">
+    <p class="label">相关开源生态</p>
+    <h2>与 MITM 逆向抓包、GPU 终端及 Ghidra 漏洞分析矩阵协同作战</h2>
+    <p>探索 <a href="https://github.com/overkazaf" target="_blank" rel="noreferrer">@overkazaf</a> 构建的原生开发者与安全逆向工具链：</p>
+
+    <div class="eco-grid">
+      <a class="eco-card" href="https://github.com/overkazaf/cap" target="_blank" rel="noreferrer">
+        <span class="eco-tag">Go · Wails v2 · Svelte 4</span>
+        <h4>cap <span>&nearr;</span></h4>
+        <p>Capture &middot; Analyze &middot; Publish —— 全平台 HTTP(S) MITM 抓包与 4 专家逆向蜂群工作台，支持 LLM JSONL 导出、签名自动推断与 5 语言代码生成。</p>
+      </a>
+      <a class="eco-card" href="https://github.com/overkazaf/rift" target="_blank" rel="noreferrer">
+        <span class="eco-tag">Rust · wgpu · 14 Agents</span>
+        <h4>rift <span>&nearr;</span></h4>
+        <p>基于 Rust 与 wgpu 的 GPU 优先 AI 赛博朋克终端：14 款编程智能体总控台、纯 Rust russh SSH、16 MiB 时间回溯与 32 项非阻塞开发工具。</p>
+      </a>
+      <a class="eco-card" href="https://github.com/overkazaf/VulnHunter4Ghidra" target="_blank" rel="noreferrer">
+        <span class="eco-tag">Ghidra · High P-Code · Z3</span>
+        <h4>VulnHunter4Ghidra <span>&nearr;</span></h4>
+        <p>融合 Ghidra High P-Code SSA 与 angr VEX/Z3 的原生二进制漏洞挖掘与污点分析工作台（支持 GUI 与无头 SARIF 扫描）。</p>
+      </a>
+      <a class="eco-card" href="https://github.com/overkazaf/D810G" target="_blank" rel="noreferrer">
+        <span class="eco-tag">Ghidra · 96 MBA Rules · Z3</span>
+        <h4>D810G <span>&nearr;</span></h4>
+        <p>基于 96 条混合布尔算术（MBA）化简规则与 Z3 等价性证明的 Ghidra OLLVM 反混淆优化引擎。</p>
+      </a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -1514,7 +1586,7 @@ npm --prefix gui/frontend test</pre>
     </p>
     <p>
       <a href="https://github.com/overkazaf/re-agent">github.com/overkazaf/re-agent</a>
-      <span class="muted"> · <a href="gui-demo/index.html" target="_blank" rel="noreferrer">3D 在线体验</a> · <a href="index.html">English</a> · <a href="diagrams/index.zh-CN.html">架构图索引</a> · <a href="diagrams/0xaf-re-agent-architecture.zh-CN.html">架构总图</a> · <a href="https://github.com/overkazaf/re-agent/blob/main/docs/WORKFLOW_STANDARD.md">标准工作流规范</a> · <a href="https://github.com/overkazaf/re-agent/blob/main/docs/ARCHITECTURE.zh-CN.md">中文架构文档</a> · <a href="https://github.com/overkazaf/re-agent/blob/main/README.zh-CN.md">中文 README</a></span>
+      <span class="muted"> · <a href="gui-demo/index.html" target="_blank" rel="noreferrer">3D 在线体验</a> · <a href="index.html">English</a> · <a href="diagrams/index.zh-CN.html">架构图索引</a> · <a href="diagrams/0xaf-re-agent-architecture.zh-CN.html">架构总图</a> · <a href="https://github.com/overkazaf/re-agent/blob/main/docs/WORKFLOW_STANDARD.md">标准工作流规范</a> · <a href="https://github.com/overkazaf/re-agent/blob/main/README.md">README (EN)</a> · <a href="https://github.com/overkazaf/re-agent/blob/main/README_CN.md">中文 README</a></span>
     </p>
   </div>
 </footer>

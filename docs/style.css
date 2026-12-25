@@ -1644,9 +1644,63 @@ footer a:hover {
   color: var(--accent);
 }
 
+.eco-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+}
+
+.eco-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.eco-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.eco-tag {
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.eco-card h4 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.96rem;
+  color: var(--ink-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eco-card p {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--muted);
+  line-height: 1.55;
+  max-width: none;
+}
+
 /* --- responsive breakpoints --------------------------------------------- */
 
 @media (max-width: 980px) {
+  .eco-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .proof-bar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

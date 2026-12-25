@@ -19,7 +19,9 @@
       <a href="#workbench">Workbench</a>
       <a href="#workflow">Workflow</a>
       <a href="#arsenal">Arsenal</a>
+      <a href="#compare">Compare</a>
       <a href="#install">Install</a>
+      <a href="#ecosystem">Ecosystem</a>
       <a class="nav-cta" href="./gui-demo/" target="_blank" rel="noreferrer">Live Demo &rarr;</a>
       <a class="nav-lang" href="index.zh-CN.html">中文</a>
       <a href="https://github.com/overkazaf/re-agent" target="_blank" rel="noreferrer">GitHub</a>
@@ -1325,6 +1327,82 @@ go install github.com/overkazaf/re-agent/cmd/0xaf@v0.1.20
   </div>
 </section>
 
+<!-- ====================================================================== -->
+<!-- AGENT BENCHMARK COMPARISON                                             -->
+<!-- ====================================================================== -->
+<section id="compare" class="section--highlight">
+  <div class="wrap">
+    <p class="label">honest benchmark</p>
+    <h2>Why source-code agents fail on stripped binaries &mdash; and how 0xAF-Re governs proof.</h2>
+    <p>
+      <strong>Claude Code</strong>, <strong>SWE-agent</strong>, and <strong>Aider</strong> are exceptional for source
+      repositories with unit tests and trusted UTF-8 files. 0xAF-Re is engineered specifically for opaque binaries,
+      prompt-poisoned strings, 100k-line disassembly outputs, and multi-case forensic proof.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>dimension</th>
+            <th>0xAF-Re (re-agent)</th>
+            <th>Claude Code</th>
+            <th>SWE-agent</th>
+            <th>Aider</th>
+            <th>REA (MCP)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Primary Domain</strong></td><td><strong>Binary RE, APK/IPA, Deobf &amp; CTF</strong></td><td>Source-repo coding</td><td>GitHub issue fixing</td><td>Git pair-programming</td><td>RE tools for MCP host</td></tr>
+          <tr><td><strong>Distribution</strong></td><td><strong>Single ~9 MB Go binary (~27 ms)</strong></td><td>Node/Bun CLI</td><td>Python + Docker</td><td>Python CLI</td><td>MCP server only</td></tr>
+          <tr><td><strong>Multi-Role Routing</strong></td><td><strong>Planner + Executor + Researcher + Auditor</strong></td><td>Single (+ subagents)</td><td>Single model</td><td>Architect + Editor</td><td>Client-dependent</td></tr>
+          <tr><td><strong>Local Pure-Go RE Tools</strong></td><td><strong>24 Local RE + 10 Governance (34) + 30 Skills</strong></td><td>Generic file/bash</td><td>Generic file/bash</td><td>Git / lint / edit</td><td>Wraps IDA/Ghidra/LLDB</td></tr>
+          <tr><td><strong>Evidence &amp; Poison Guard</strong></td><td><strong>Append-only <code>ev_NNN</code> + <code>UNTRUSTED DATA</code></strong></td><td>Chat transcript</td><td>Trajectory log</td><td>Chat history</td><td>Ledger + integrity policy</td></tr>
+          <tr><td><strong>Hypothesis Cascade</strong></td><td><strong>Host <code>H-NNN</code> confidence halving &amp; rollback</strong></td><td>Prose in context</td><td>Prose in context</td><td>Prose in context</td><td>Client context</td></tr>
+          <tr><td><strong>Artifact Verification</strong></td><td><strong><code>verify_artifact</code> (<code>candidate &rarr; verified</code>)</strong></td><td>Ad-hoc shell</td><td>Repo test runner</td><td>Lint / test cmd</td><td>External</td></tr>
+          <tr><td><strong>Adversarial Sign-Off</strong></td><td><strong>Zero-history, tool-free 5-check <code>/audit</code></strong></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td><strong>Disassembly Flood Survival</strong></td><td><strong>Externalized ledger + <code>snapcompact</code> PNG</strong></td><td>Text auto-compact</td><td>Sliding window</td><td>Repo map + trim</td><td>Client-dependent</td></tr>
+          <tr><td><strong>Live Observability</strong></td><td><strong>90ms 5-Pane TUI HUD + 3D GLSL Theater</strong></td><td>Streaming CLI</td><td>Trajectory replay</td><td>Streaming CLI</td><td>Headless MCP</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- RELATED ECOSYSTEM                                                      -->
+<!-- ====================================================================== -->
+<section id="ecosystem">
+  <div class="wrap">
+    <p class="label">related ecosystem</p>
+    <h2>Pair 0xAF-Re with sibling MITM, GPU terminal &amp; Ghidra analyzers.</h2>
+    <p>Explore native developer and reverse-engineering workbenches crafted by <a href="https://github.com/overkazaf" target="_blank" rel="noreferrer">@overkazaf</a>.</p>
+
+    <div class="eco-grid">
+      <a class="eco-card" href="https://github.com/overkazaf/cap" target="_blank" rel="noreferrer">
+        <span class="eco-tag">Go · Wails v2 · Svelte 4</span>
+        <h4>cap <span>&nearr;</span></h4>
+        <p>Capture &middot; Analyze &middot; Publish &mdash; HTTP(S) MITM proxy &amp; 4-specialist mobile/API RE workbench with LLM-ready JSONL export, sign inference &amp; 5-lang codegen.</p>
+      </a>
+      <a class="eco-card" href="https://github.com/overkazaf/rift" target="_blank" rel="noreferrer">
+        <span class="eco-tag">Rust · wgpu · 14 Agents</span>
+        <h4>rift <span>&nearr;</span></h4>
+        <p>GPU-first AI cyberpunk terminal workbench in Rust with 14 coding-agent Mission Control, pure-Rust russh SSH, 16 MiB TimeWarp &amp; 32 async dev tools.</p>
+      </a>
+      <a class="eco-card" href="https://github.com/overkazaf/VulnHunter4Ghidra" target="_blank" rel="noreferrer">
+        <span class="eco-tag">Ghidra · High P-Code · Z3</span>
+        <h4>VulnHunter4Ghidra <span>&nearr;</span></h4>
+        <p>Hybrid Ghidra High P-Code SSA &amp; angr VEX/Z3 vulnerability detection and taint analysis workbench + headless SARIF scanner.</p>
+      </a>
+      <a class="eco-card" href="https://github.com/overkazaf/D810G" target="_blank" rel="noreferrer">
+        <span class="eco-tag">Ghidra · 96 MBA Rules · Z3</span>
+        <h4>D810G <span>&nearr;</span></h4>
+        <p>Ghidra MBA &amp; OLLVM deobfuscation optimizer backed by 96 Mixed Boolean-Arithmetic simplification rules and Z3 equivalence proofs.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -1338,6 +1416,8 @@ go install github.com/overkazaf/re-agent/cmd/0xaf@v0.1.20
       <span class="muted">
         &middot; <a href="./gui-demo/" target="_blank" rel="noreferrer">Live 3D Demo</a>
         &middot; <a href="index.zh-CN.html">中文页面</a>
+        &middot; <a href="https://github.com/overkazaf/re-agent/blob/main/README.md" target="_blank" rel="noreferrer">README (EN)</a>
+        &middot; <a href="https://github.com/overkazaf/re-agent/blob/main/README_CN.md" target="_blank" rel="noreferrer">中文 README</a>
         &middot; <a href="https://github.com/overkazaf/re-agent/blob/main/docs/WORKFLOW_STANDARD.md" target="_blank" rel="noreferrer">WORKFLOW_STANDARD.md</a>
         &middot; <a href="./diagrams/0xaf-re-agent-architecture.html" target="_blank" rel="noreferrer">Architecture Map</a>
         &middot; built in Go &mdash; one static binary, zero CLI JS runtime
